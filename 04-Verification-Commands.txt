@@ -1,0 +1,37 @@
+VERIFICATION COMMANDS
+
+Run switch commands at the Switch# prompt (privileged EXEC mode):
+
+show vlan brief
+show interfaces trunk
+show interfaces gigabitEthernet 0/1 switchport
+show running-config
+show history
+
+Run router commands at the Router# prompt (privileged EXEC mode):
+
+show ip interface brief
+show running-config
+show history
+
+Run ping tests from a PC:
+PC > Desktop > Command Prompt
+
+From PC0, for example:
+ping 192.168.10.1
+ping 192.168.20.11
+ping 192.168.30.11
+
+Other useful tests:
+- Ping each PC's own default gateway.
+- Test a PC in the same VLAN.
+- Test at least one PC in each of the other VLANs.
+
+A successful inter-VLAN ping demonstrates communication across VLANs.
+The first ping may time out while ARP resolves; repeat it if necessary.
+
+To show a long command output without page pauses, enter this in privileged EXEC mode:
+terminal length 0
+
+Note: `show running-config` shows the current configuration, not every command
+ever typed. `show history` shows only the commands retained in the CLI history buffer.

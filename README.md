@@ -1,34 +1,15 @@
-# Cisco Inter-VLAN Routing Project
+# Cisco Inter-VLAN Routing – Configuration Commands
 
-## Overview
-This project demonstrates VLAN segmentation and Inter-VLAN Routing using Router-on-a-Stick in Cisco Packet Tracer.
+This folder contains the command reference for the Cisco Packet Tracer Router-on-a-Stick project.
 
-## Network Departments
-- Administration (VLAN 10)
-- Sales (VLAN 20)
-- IT Support (VLAN 30)
+## Files
+- `01-Switch-S1.txt` — switch hostname, basic security, VLANs, access ports, and trunk.
+- `02-Router-R1.txt` — router hostname, basic security, and Router-on-a-Stick subinterfaces.
+- `03-PC-IP-Addressing.md` — IP settings entered through each PC's Desktop > IP Configuration.
+- `04-Verification-Commands.txt` — commands used to verify the configuration.
 
-## Devices Used
-- Cisco 2911 Router
-- Cisco 2960 Switch
-- 6 PCs
-- Copper Straight-Through Cables
-
-## IP Addressing
-
-| Department | VLAN | Network | Gateway |
-|---|---|---|---|
-| Administration | 10 | 192.168.10.0/24 | 192.168.10.1 |
-| Sales | 20 | 192.168.20.0/24 | 192.168.20.1 |
-| IT Support | 30 | 192.168.30.0/24 | 192.168.30.1 |
-
-## Technologies
-- Cisco Packet Tracer
-- VLAN Configuration
-- IEEE 802.1Q Trunking
-- Router-on-a-Stick
-- Inter-VLAN Routing
-- IPv4 Addressing
-
-## Author
-Paul Abioye.
+## Important notes
+- These are consolidated configuration sequences based on the project configuration. They are intended as a readable reference, not a command-history export.
+- The passwords shown are lab examples. Do not reuse them for real devices or personal accounts.
+- The VTY lines are configured to accept SSH only, but SSH key generation and management IP configuration are not included. Therefore, SSH remote access is not yet fully set up.
+- The switch trunk is configured on `GigabitEthernet0/1`; the router connects through `GigabitEthernet0/0`.

@@ -1,0 +1,72 @@
+ROUTER R1 — FULL CONFIGURATION COMMANDS
+Device: Cisco 2911
+Switch connection: Router GigabitEthernet0/0
+
+enable
+configure terminal
+
+! Set device name
+hostname R1
+
+! Privileged EXEC password
+enable secret Router@123
+
+! Local administrator account
+username admin privilege 15 secret Admin@123
+
+! Obfuscate plaintext line passwords in the configuration
+service password-encryption
+
+! Disable DNS lookup for mistyped commands
+no ip domain-lookup
+
+! Login warning banner
+banner motd #WARNING: AUTHORIZED PERSONNEL ONLY. UNAUTHORIZED ACCESS IS PROHIBITED.#
+
+! Configure Administration subinterface — VLAN 10
+interface gigabitEthernet 0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+exit
+
+! Configure Sales subinterface — VLAN 20
+interface gigabitEthernet 0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+exit
+
+! Configure IT Support subinterface — VLAN 30
+interface gigabitEthernet 0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+exit
+
+! Enable the physical interface connected to the switch
+interface gigabitEthernet 0/0
+ no shutdown
+exit
+
+! Protect local console access with the local username
+line console 0
+ login local
+ logging synchronous
+ exec-timeout 5 0
+exit
+
+! Configure remote terminal lines to accept SSH only
+line vty 0 4
+ login local
+ transport input ssh
+ logging synchronous
+ exec-timeout 5 0
+exit
+
+end
+
+! Save the configuration
+copy running-config startup-config
+
+NOTE:
+The VTY lines are restricted to SSH, but SSH itself still requires additional setup
+(domain name and RSA keys). Those steps were not performed as part of the
+configuration described here.
