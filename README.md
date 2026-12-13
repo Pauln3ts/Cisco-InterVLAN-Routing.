@@ -31,4 +31,4 @@ This project demonstrates VLAN segmentation and Inter-VLAN Routing using Router-
 - IPv4 Addressing
 
 ## Author
-Electrical and Electronics Engineering Student.
+Paul Abioye.
