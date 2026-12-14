@@ -1,15 +1,56 @@
-# Cisco Inter-VLAN Routing – Configuration Commands
+# Cisco Inter-VLAN Routing Using Router-on-a-Stick
 
-This folder contains the command reference for the Cisco Packet Tracer Router-on-a-Stick project.
+## Project Overview
 
-## Files
-- `01-Switch-S1.txt` — switch hostname, basic security, VLANs, access ports, and trunk.
-- `02-Router-R1.txt` — router hostname, basic security, and Router-on-a-Stick subinterfaces.
-- `03-PC-IP-Addressing.md` — IP settings entered through each PC's Desktop > IP Configuration.
-- `04-Verification-Commands.txt` — commands used to verify the configuration.
+This project demonstrates Inter-VLAN Routing using Cisco Packet Tracer and the Router-on-a-Stick method.
 
-## Important notes
-- These are consolidated configuration sequences based on the project configuration. They are intended as a readable reference, not a command-history export.
-- The passwords shown are lab examples. Do not reuse them for real devices or personal accounts.
-- The VTY lines are configured to accept SSH only, but SSH key generation and management IP configuration are not included. Therefore, SSH remote access is not yet fully set up.
-- The switch trunk is configured on `GigabitEthernet0/1`; the router connects through `GigabitEthernet0/0`.
+The network uses a Cisco 2911 router and a Cisco 2960 switch to enable communication between three separate VLANs: ADMIN, SALES, and IT-SUPPORT.
+
+## Network Topology
+
+![Network Topology](Screenshots/01-Network-Topology.png)
+
+## Network Design
+
+| VLAN | Department | Network | Default Gateway |
+|---|---|---|---|
+| 10 | ADMIN | 192.168.10.0/24 | 192.168.10.1 |
+| 20 | SALES | 192.168.20.0/24 | 192.168.20.1 |
+| 30 | IT-SUPPORT | 192.168.30.0/24 | 192.168.30.1 |
+
+Each department has two PCs connected to the switch through access ports. The switch connects to the router using an 802.1Q trunk.
+
+## Technologies and Concepts
+
+- Cisco Packet Tracer
+- VLAN creation and assignment
+- Access port configuration
+- 802.1Q trunking
+- Router-on-a-Stick
+- Inter-VLAN routing
+- Basic Cisco device security
+- Network connectivity verification
+
+## Repository Structure
+
+- `Cisco-InterVLAN-Routing.pkt` — Packet Tracer project file.
+- `Configuration/` — Device configuration commands, PC addressing and verification commands.
+- `Screenshots/` — Network topology, device configurations and verification screenshots.
+
+## Configuration
+
+The configuration reference files are available in the [Configuration](Configuration/) folder.
+
+## Screenshots and Verification
+
+Screenshots of the topology, VLANs, trunk configuration, router interfaces and connectivity tests are available in the [Screenshots](Screenshots/) folder.
+
+## Project Objective
+
+The objective of this project is to understand how VLANs separate departments into different broadcast domains and how a router enables communication between those VLANs.
+
+---
+
+**Lab Environment:** Cisco Packet Tracer  
+**Routing Method:** Router-on-a-Stick  
+**VLANs:** 10, 20 and 30
